@@ -1,0 +1,17 @@
+---
+- name: Validate nginx configuration
+  ansible.builtin.command:
+    cmd: nginx -t
+  changed_when: false
+  listen: Restart nginx
+
+- name: Restart nginx service
+  ansible.builtin.service:
+    name: "{{ nginx_service_name }}"
+    state: restarted
+  listen: Restart nginx
+
+- name: Reload nginx
+  ansible.builtin.service:
+    name: "{{ nginx_service_name }}"
+    state: reloaded

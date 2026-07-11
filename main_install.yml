@@ -1,0 +1,33 @@
+---
+- name: Instal and Configure Nginx webserver
+  hosts: webservers
+  become: true
+  gather_facts: true
+
+  vars_files:
+   - vars/nginx.yml
+  
+  handlers:
+    - name: Display Nginx handlers
+      ansible.builtin.import_tasks: handlers/main.yml
+        
+  pre_tasks:
+    - name: Display deployment information
+      ansible.builtin.debug:
+        msg:
+          - "Enviroment: {{ environment_name }}"
+          - "Inventory Host: {{ inventory_hostname }}"
+          - "Target address: {{ ansible_host }}"
+          - "Operating System: {{ ansible_distribution }}"
+          - "Operation System Version: {{ ansible_distribution_version }}"
+            
+  tasks:
+    - name: Execute Nginx baseline tasks
+      ansible.builtin.import_tasks: tasks/main.yml
+  
+  post_tasks:
+    - name: Display completion message
+      ansible.builtin.debug:
+        msg: >-
+          Nginx installation completed.
+          Open http://{{ ansible_host }} in your browser

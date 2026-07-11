@@ -1,0 +1,31 @@
+---
+- name: Update DNF package metadata
+  ansible.builtin.dnf:
+    update_cache: true
+  when:
+    - ansible_os_family == "RedHat"
+    - ansible_pkg_mgr == "dnf"
+
+- name: Update YUM package metadata
+  ansible.builtin.yum:
+    update_cache: true
+  when:
+    - ansible_os_family == "RedHat"
+    - ansible_pkg_mgr == "yum"
+
+- name: Update APT package metadata
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+  when:
+    - ansible_os_family == "Debian"
+
+- name: Install common baseline packages
+  ansible.builtin.package:
+    name: "{{ common_packages }}"
+    state: present
+
+- name: Install Nginx
+  ansible.builtin.package:
+    name: "{{ nginx_package_name }}"
+    state: present

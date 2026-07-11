@@ -1,0 +1,27 @@
+---
+- name: Verify that the target operating system is supported
+  ansible.builtin.assert:
+    that:
+      - ansible_os_family in ["RedHat", "Debian"]
+    fail_msg: >-
+      Unsupported operating system family:
+      {{ ansible_os_family }}
+    success_msg: >-
+      Supported operating system detected:
+      {{ ansible_distribution }}
+
+- name: Verify that Ansible can use privilege escalation
+  ansible.builtin.command:
+    cmd: whoami
+  become: true
+  register: privilege_check
+  changed_when: false
+
+- name: Confirm privilege escalation result
+  ansible.builtin.assert:
+    that:
+      - privilege_check.stdout == "root"
+    fail_msg: Ansible could not become root.
+
+- name: Collect service facts
+  ansible.builtin.service_facts:

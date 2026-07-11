@@ -1,0 +1,27 @@
+---
+
+- name: Run server pre-check
+  ansible.builtin.import_tasks: pre-check.yml
+  tags:
+    - pre-check
+- name: Install Nginx
+  ansible.builtin.import_tasks: install.yml
+  tags:
+    - install
+- name: Configure Nginx
+  ansible.builtin.import_tasks: configure.yml
+  tags:
+    - configure
+- name: Deploy Web Content
+  ansible.builtin.import_tasks: deploy-content.yml
+  tags:
+    - deploy
+- name: Manage Nginx Service
+  ansible.builtin.import_tasks: service.yml
+  tags:
+    - service
+- name: Verify Nginx
+  ansible.builtin.import_tasks: verify.yml
+  tags:
+    - verify
+

@@ -1,0 +1,5 @@
+---
+server_display_name: Development Nginx Server
+server_owner: DevOps Team
+server_role: webserver
+nginx_user: root

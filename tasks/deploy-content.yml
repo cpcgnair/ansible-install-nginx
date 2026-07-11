@@ -1,0 +1,12 @@
+---
+- name: Deploy custom Nginx home page
+  ansible.builtin.copy:
+    src: index.html
+    dest: "{{ nginx_document_root }}/index.html"
+    owner: root
+    group: root
+    mode: "0644"
+    backup: true
+  when: nginx_deploy_custom_page | bool
+  notify:
+    - Reload nginx

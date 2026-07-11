@@ -1,0 +1,10 @@
+environment_name: dev
+ansible_user: ubuntu
+ansible_ssh_private_key_file: "/Users/tech/Documents/projects/keys/openvpn-key.pem"
+
+common_packages:
+    - curl
+    - unzip
+    - tar
+
+timezone: America/New_York

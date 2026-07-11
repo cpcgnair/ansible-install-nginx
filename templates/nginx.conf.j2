@@ -1,0 +1,39 @@
+user {{ nginx_user }};
+worker_processes {{ nginx_worker_processes }};
+
+error_log {{ nginx_error_log }};
+pid /run/nginx.pid;
+
+events {
+    worker_connections {{ nginx_worker_connections }};
+}
+
+http {
+    include /etc/nginx/mime.types;
+    default_type application/octet-stream;
+
+    access_log {{ nginx_access_log }};
+
+    sendfile on;
+    keepalive_timeout {{ nginx_keepalive_timeout }};
+    server_tokens off;
+
+    server {
+        listen {{ nginx_http_port }};
+        listen [::]:{{ nginx_http_port }};
+
+        server_name {{ nginx_server_name }};
+        root {{ nginx_document_root }};
+        index index.html;
+
+        location / {
+            try_files $uri $uri/ =404;
+        }
+
+        location /health {
+            access_log off;
+            default_type text/plain;
+            return 200 "healthy\n";
+        }
+    }
+}
